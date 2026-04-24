@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Matrícula - FATEC</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; line-height: 1.6; }
+        fieldset { border: 1px solid #ccc; border-radius: 8px; margin-bottom: 20px; padding: 15px; }
+        legend { font-weight: bold; padding: 0 10px; }
+        div { margin-bottom: 10px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="email"], input[type="date"], select, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { background-color: #004a8d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>Formulário de Matrícula</h1>
+
+    <form action="#">
+        <fieldset>
+            <legend>Dados Pessoais</legend>
+            <div>
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required minlength="5">
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="nascimento">Data de nascimento:</label>
+                <input type="date" id="nascimento" name="nascimento">
+            </div>
+            <div>
+                <label for="cpf">CPF (000.000.000-00):</label>
+                <input type="text" id="cpf" name="cpf" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Dados Acadêmicos</legend>
+            <div>
+                <label for="curso">Curso:</label>
+                <select id="curso" name="curso">
+                    <option value="">Selecione um curso</option>
+                    <option value="ads">Análise e Desenvolvimento de Sistemas</option>
+                    <option value="ge">Gestão Empresarial</option>
+                    <option value="pmi">Produção Industrial</option>
+                </select>
+            </div>
+            <div>
+                <label>Período:</label>
+                <input type="radio" id="manha" name="periodo" value="manha">
+                <label for="manha" style="display: inline;">Manhã</label>
+                <input type="radio" id="noite" name="periodo" value="noite">
+                <label for="noite" style="display: inline;">Noite</label>
+            </div>
+            <div>
+                <input type="checkbox" id="programou" name="programou">
+                <label for="programou" style="display: inline;">Já programou antes?</label>
+            </div>
+        </fieldset>
+
+        <div>
+            <label for="obs">Observações:</label>
+            <textarea id="obs" name="obs" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Enviar Matrícula</button>
+    </form>
+
+</body>
+</html>
